@@ -28,6 +28,7 @@ htmlcov/
 *.sqlite
 *.sqlite3
 db.sqlite3
+bd_passwords.json
 *.log
 *.tmp
 
