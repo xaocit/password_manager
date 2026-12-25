@@ -1,0 +1,38 @@
+# Секреты и локальные конфиги
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.yml
+
+# Python: кэш и виртуальные окружения
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Тесты и инструменты качества кода
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Локальные БД и пользовательские данные (если не должны уходить в репо)
+*.sqlite
+*.sqlite3
+db.sqlite3
+*.log
+*.tmp
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
