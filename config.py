@@ -4,4 +4,5 @@ from pathlib import Path
 
 class AppConfig:
 
-    bd_path = Path.cwd() / Path("bd_passwords.json")
+    BASE_DIR = Path(__file__).resolve().parent
+    bd_path = BASE_DIR / "bd_passwords.json"
