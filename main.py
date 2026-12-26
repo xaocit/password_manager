@@ -1,0 +1,20 @@
+### Точка входа проекта
+
+from api_storage.json_interaction import ReadSource, WriteSource
+
+from services.working_with_data import BdOperations
+
+from ui.view import UserUi
+
+if __name__ == "__main__":
+
+    # Сборка экземпляров
+
+    read_source, write_source = ReadSource(), WriteSource()
+
+    bd_actions = BdOperations(read_service=read_source,
+                              write_service=write_source)
+
+    user_ui = UserUi(bd_operations=bd_actions)
+    
+    user_ui.print_bd()

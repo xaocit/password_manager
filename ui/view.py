@@ -1,0 +1,24 @@
+### Модуль ui
+
+from services.working_with_data import BdOperations
+
+class UserUi:
+
+    def __init__(self, bd_operations: BdOperations):
+        self._bd_operations = bd_operations
+
+    def print_bd(self):
+        print("Здравствуйте! Вы хотите загрузить данные?")
+
+        answer = input()
+
+        if answer == "Да":
+
+            bd = self._bd_operations.load()
+
+            print("id login password info")
+            for i in bd:
+                print(i.id, i.login, i.password, i.info)
+
+        else:
+            print("Завершаем приложение!!! ")
