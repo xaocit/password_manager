@@ -6,6 +6,7 @@ from services.working_with_data import BdOperations
 
 from ui.view import UserUi
 
+
 if __name__ == "__main__":
 
     # Сборка экземпляров

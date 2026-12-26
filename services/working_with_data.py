@@ -2,11 +2,12 @@
 
 from core.password import OnePassword
 
-from api_storage.json_interaction import ReadSource, WriteSource
+from api_storage.I_json_interaction import IReadSource, IWriteSource
+
 
 class BdOperations:
 
-    def __init__(self, read_service: ReadSource, write_service: WriteSource):
+    def __init__(self, read_service: IReadSource, write_service: IWriteSource):
 
         self._read_service = read_service
         self._write_service = write_service

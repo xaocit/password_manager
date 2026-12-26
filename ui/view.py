@@ -1,10 +1,11 @@
 ### Модуль ui
 
-from services.working_with_data import BdOperations
+from services.I_working_with_data import IBdOperations
+
 
 class UserUi:
 
-    def __init__(self, bd_operations: BdOperations):
+    def __init__(self, bd_operations: IBdOperations):
         self._bd_operations = bd_operations
 
     def print_bd(self):

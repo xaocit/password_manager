@@ -2,10 +2,8 @@
 
 import json
 
-
 from config import AppConfig
 
-from core.password import OnePassword
 
 class ReadSource:
 
