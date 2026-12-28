@@ -11,12 +11,19 @@ class IBdOperations:
         pass
 
 
+    def get_data(self) -> list[dict]:
+        pass
+
+    def set_data(self, data_for_updating: list[dict]):
+        pass
+
+
     def load(self) -> list[OnePassword]:
         """Загрузка данных из бд в list"""
         pass
         
 
-    def save(self, data):
+    def save(self, data: list[OnePassword]):
         """Сохранение данных в бд из list"""
         pass
         

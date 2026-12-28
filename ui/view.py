@@ -1,25 +1,45 @@
 ### Модуль ui
 
 from services.bd_interaction.I_bd_manager import IBdOperations
+from services.bd_interaction.crud_operations import CRUDOperations
 
 
 class UserUi:
 
-    def __init__(self, bd_operations: IBdOperations):
+    def __init__(self, bd_operations: IBdOperations, 
+                 crud_operations: CRUDOperations):
+        
+        self._crud_operatons = crud_operations
         self._bd_operations = bd_operations
 
-    def print_bd(self):
-        print("Здравствуйте! Вы хотите загрузить данные?")
+    def print_stream(self):
+        print("Здравствуйте! Что вы хотите сделать?")
 
-        answer = input()
+        while True:
+            print("1. Вывести список")
+            print("2. Добавить данные")
+            print("3. Удалить данные")
 
-        if answer == "Да":
+            choice = int(input())
 
-            bd = self._bd_operations.load()
+            match choice:
+                case 1:
+                    lst_for_display = self._bd_operations.get_data()
 
-            print("id login password info")
-            for i in bd:
-                print(i.id, i.login, i.password, i.info)
+                    for psw in lst_for_display:
+                        print(psw.id, psw.login, psw.password, psw.info)
 
-        else:
-            print("Завершаем приложение!!! ")
+                case 2:
+                    print("Введите строку в формате <id> <login> <password> <info> (без знаков <>): ")
+                    new_id, new_login, new_password, new_info = input().split(None, 3)
+
+                    self._crud_operatons.add_data(new_id, new_login, new_password, new_info)
+
+                case 3:
+                    print("Введите id поля для удаления: ")
+                    input_id = input()
+                    self._crud_operatons.delete_data(id_for_deleting=input_id)
+
+                case _:
+                    print("Неверный выбор! Завершение приложения!!!")
+                    break
