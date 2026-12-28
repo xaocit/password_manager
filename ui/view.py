@@ -1,6 +1,6 @@
 ### Модуль ui
 
-from services.I_working_with_data import IBdOperations
+from services.bd_interaction.I_bd_manager import IBdOperations
 
 
 class UserUi:
