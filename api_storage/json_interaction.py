@@ -7,7 +7,7 @@ from config import AppConfig
 
 class ReadSource:
 
-    def read_data(self) -> dict:
+    def read_data(self) -> list[dict]:
         """Чтение данных из файла"""
 
         with open(AppConfig.bd_path, 'r') as file:
@@ -19,7 +19,7 @@ class ReadSource:
 
 class WriteSource:
 
-    def write_data(self, data: dict) -> None:
+    def write_data(self, data: list[dict]) -> None:
         """Запись в файл"""
 
         with open(AppConfig.bd_path, 'w') as file:

@@ -12,15 +12,18 @@ class BdOperations:
         self._read_service = read_service
         self._write_service = write_service
 
+        self._data_with_passwords = self._read_service.read_data()
+
 
     def load(self) -> list[OnePassword]:
         """Загрузка данных из бд в list"""
 
-        loaded_data = self._read_service.read_data()
-        return [OnePassword.from_dict(one_dict) for one_dict in loaded_data]
+        return [OnePassword.from_dict(one_dict) for one_dict in self._data_with_passwords]
         
 
-    def save(self, data):
+    def save(self, new_data: list[OnePassword]) -> None:
         """Сохранение данных в бд из list"""
-        pass
-        
+
+        serialized_data = [i.to_dict() for i in new_data]
+
+        self._write_service.write_data(data=serialized_data)

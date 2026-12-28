@@ -2,7 +2,7 @@
 
 from api_storage.json_interaction import ReadSource, WriteSource
 
-from services.working_with_data import BdOperations
+from services.bd_interaction.bd_manager import BdOperations
 
 from ui.view import UserUi
 
