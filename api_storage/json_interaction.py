@@ -3,10 +3,13 @@
 from pathlib import Path
 import json
 
+
 from config import AppConfig
 
+from api_storage.I_json_interaction import IReadSource, IWriteSource
 
-class ReadSource:
+
+class ReadSource(IReadSource):
 
     def read_data(self) -> list[dict]:
         """Чтение данных из файла"""
@@ -21,7 +24,7 @@ class ReadSource:
         return []
 
 
-class WriteSource:
+class WriteSource(IWriteSource):
 
     def write_data(self, data: list[dict]) -> None:
         """Запись в файл"""

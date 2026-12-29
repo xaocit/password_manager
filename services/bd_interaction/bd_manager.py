@@ -12,25 +12,48 @@ class BdOperations:
         self._read_service = read_service
         self._write_service = write_service
 
-        self._data_with_passwords = self.load()
+        self._data_with_passwords = self._load()
 
 
     def get_data(self):
         return self._data_with_passwords
 
-    def set_data(self, data_for_updating: list[OnePassword]):
-        self._data_with_passwords = data_for_updating
 
-
-    def load(self) -> list[OnePassword]:
+    def _load(self) -> list[OnePassword]:
         """Загрузка данных из бд в list"""
 
         return [OnePassword.from_dict(one_dict) for one_dict in self._read_service.read_data()]
         
 
-    def save(self, new_data: list[OnePassword]) -> None:
+    def _save(self) -> None:
         """Сохранение данных в бд из list"""
 
-        serialized_data = [i.to_dict() for i in new_data]
+        serialized_data = [i.to_dict() for i in self._data_with_passwords]
 
         self._write_service.write_data(data=serialized_data)
+
+
+    ### ОПЕРАЦИИ CRUD ###
+
+
+    def add_data(self, *new_element: tuple) -> None:
+
+        self._data_with_passwords.append(OnePassword(*new_element))
+
+        self._save()
+
+    def delete_data(self, id_for_deleting: str) -> None:
+
+
+
+        index_for_deleting = 0
+
+        for i in self._data_with_passwords:
+
+            if i.id == id_for_deleting:
+                del self._data_with_passwords[index_for_deleting]
+                break
+
+            index_for_deleting += 1
+
+        self._save()

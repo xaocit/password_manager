@@ -17,11 +17,17 @@
 |
 |-api_storage
   \-- json_interaction.py  # Взаимодействие с внешним файлом бд
+  \-- I_json_interaction.py  # Интерфейс
 |
 |-services
+  |-bd_interaction
+    \-- bd_manager.py  #  Операции с бд 
   \-- password_generator.py  # Утилита - генератор пароля
   \-- working_with_data.py  # Сервис - работа с данными бд
 |
 |-ui
   \-- view.py  # Исключительно ui
+|
+\-- config.py  # Файл с настройками приложения
+\-- main.py  # Точка сборки и запуска
 ~~~

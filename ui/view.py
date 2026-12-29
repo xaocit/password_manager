@@ -1,15 +1,12 @@
 ### Модуль ui
 
-from services.bd_interaction.I_bd_manager import IBdOperations
-from services.bd_interaction.crud_operations import CRUDOperations
+from services.bd_interaction.bd_manager import BdOperations
 
 
 class UserUi:
 
-    def __init__(self, bd_operations: IBdOperations, 
-                 crud_operations: CRUDOperations):
+    def __init__(self, bd_operations: BdOperations):
         
-        self._crud_operatons = crud_operations
         self._bd_operations = bd_operations
 
     def print_stream(self):
@@ -33,12 +30,12 @@ class UserUi:
                     print("Введите строку в формате <id> <login> <password> <info> (без знаков <>): ")
                     new_id, new_login, new_password, new_info = input().split(None, 3)
 
-                    self._crud_operatons.add_data(new_id, new_login, new_password, new_info)
+                    self._bd_operations.add_data(new_id, new_login, new_password, new_info)
 
                 case 3:
                     print("Введите id поля для удаления: ")
                     input_id = input()
-                    self._crud_operatons.delete_data(id_for_deleting=input_id)
+                    self._bd_operations.delete_data(id_for_deleting=input_id)
 
                 case _:
                     print("Неверный выбор! Завершение приложения!!!")
