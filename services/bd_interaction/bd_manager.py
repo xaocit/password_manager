@@ -22,8 +22,7 @@ class BdOperations:
     def _load(self) -> list[OnePassword]:
         """Загрузка данных из бд в list"""
 
-        return [OnePassword.from_dict(one_dict) for one_dict in self._read_service.read_data()]
-        
+        return [OnePassword.from_dict(one_dict) for one_dict in self._read_service.read_data()]        
 
     def _save(self) -> None:
         """Сохранение данных в бд из list"""
@@ -43,8 +42,6 @@ class BdOperations:
         self._save()
 
     def delete_data(self, id_for_deleting: str) -> None:
-
-
 
         index_for_deleting = 0
 

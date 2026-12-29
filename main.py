@@ -18,4 +18,4 @@ if __name__ == "__main__":
 
     user_ui = UserUi(bd_operations=bd_operations)
     
-    user_ui.print_stream()
+    user_ui.run_stream()
