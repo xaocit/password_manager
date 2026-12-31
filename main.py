@@ -8,6 +8,8 @@ from services.bd_interaction.bd_manager import BdOperations
 
 from ui.view import UserUi
 
+from app_controller import Controller
+
 
 if __name__ == "__main__":
 
@@ -18,16 +20,19 @@ if __name__ == "__main__":
         bd_operations = BdOperations(read_service=read_source,
                                 write_service=write_source)
 
-        user_ui = UserUi(bd_operations=bd_operations)
+        user_ui = UserUi()
 
-        # Обрабатываем все прочие ошибки, которые явно не поймали
 
-        user_ui.run_stream()
+        app_controller = Controller(ui=user_ui,
+                                    model=bd_operations)
+
+        app_controller._run_stream()
 
     except DataLoadError as e:
         print()
         print("Ошибка загрузки файла с бд в программу !!!")
 
+    # Обрабатываем все прочие ошибки, которые явно не поймали
     except BaseAppError as e:
         print()
         print("Возникла аварийная ошибка !!!")
