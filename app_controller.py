@@ -35,23 +35,35 @@ class Controller:
             match choice:
 
                 case 1:
-                    data_list = self._model.get_data()
-                    self._ui._print_table(data_list)
+                    self._handle_print()
 
                 case 2:
-                    try:
-                        new_id, new_login, new_password, new_info = self._ui._validate_adding_data()
-                        self._model.add_data(new_id, new_login, new_password, new_info)
-
-                    except AddingDataError as e:
-                        self._ui._show_error(e)
+                    self._handle_add_item()
 
                 case 3:
-                    input_id = self._ui._ask_id_for_delete()
-            
-                    try:
-                        self._model.delete_data(id_for_deleting=input_id)
+                    self._handle_delete_item()
 
-                    except DeletingDataError as e:
-                        self._ui._show_error(e)
-        
+
+    def _handle_print(self):
+
+        data_list = self._model.get_data()
+        self._ui._print_table(data_list)
+
+    def _handle_add_item(self):
+
+        try:
+            new_id, new_login, new_password, new_info = self._ui._validate_adding_data()
+            self._model.add_data(new_id, new_login, new_password, new_info)
+
+        except AddingDataError as e:
+            self._ui._show_error(e)
+
+    def _handle_delete_item(self):
+
+        input_id = self._ui._ask_id_for_delete()
+
+        try:
+            self._model.delete_data(id_for_deleting=input_id)
+
+        except DeletingDataError as e:
+            self._ui._show_error(e)
