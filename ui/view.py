@@ -3,6 +3,10 @@
 from prettytable import PrettyTable
 
 
+from my_exceptions.custom_exceptions import (ChoiceMenuError,
+                                             AddingDataError, 
+                                             DeletingDataError)
+
 from services.bd_interaction.bd_manager import BdOperations
 
 
@@ -19,9 +23,17 @@ class UserUi:
 
         while True:
             self.print_first_menu()
-            choice = int(input())
+
+            try:
+                choice = self.validate_choice_in_menu(1, 3)
+
+            except ChoiceMenuError as e:
+                print(e)
+                print()
+                continue
 
             match choice:
+
                 case 1:
                     lst_for_display = self._bd_operations.get_data()
 
@@ -37,18 +49,49 @@ class UserUi:
 
                 case 2:
                     print("Введите строку в формате <id> <login> <password> <info> (без знаков <>): ")
-                    new_id, new_login, new_password, new_info = input().split(None, 3)
 
-                    self._bd_operations.add_data(new_id, new_login, new_password, new_info)
+                    try:
+                        new_id, new_login, new_password, new_info = self.validate_adding_data()
+                        self._bd_operations.add_data(new_id, new_login, new_password, new_info)
+
+                    except AddingDataError as e:
+                        print(e)
+                        print()
 
                 case 3:
                     print("Введите id поля для удаления: ")
                     input_id = input()
-                    self._bd_operations.delete_data(id_for_deleting=input_id)
 
-                case _:
-                    print("Неверный выбор! Завершение приложения!!!")
-                    break
+                    try:
+                        self._bd_operations.delete_data(id_for_deleting=input_id)
+
+                    except DeletingDataError as e:
+                        print(e)
+                        print()
+
+
+    def validate_choice_in_menu(self, start: int, end: int) -> int:
+
+        try:
+            choice = int(input())
+            
+            if not (start <= choice <= end):
+                raise ChoiceMenuError(f"Выберите пункт в диапазоне: {start}-{end} !!!")
+            
+            else:
+                return choice
+
+        except ValueError:
+            raise ChoiceMenuError("Напишите число !!!")
+
+    def validate_adding_data(self, count_of_seps : int = 3, sep : str = " ") -> tuple[str, str, str, str]:
+
+        try:
+            new_id, new_login, new_password, new_info = input().split(sep, count_of_seps)
+            return (new_id, new_login, new_password, new_info)
+
+        except ValueError:
+            raise AddingDataError()
 
     def print_first_menu(self):
 

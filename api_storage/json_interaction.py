@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 
+from my_exceptions.custom_exceptions import DataLoadError
 
 from config import AppConfig
 
@@ -11,25 +12,39 @@ from api_storage.I_json_interaction import IReadSource, IWriteSource
 
 class ReadSource(IReadSource):
 
+    def __init__(self):
+        self._file_path = Path(AppConfig.bd_path)
+
     def read_data(self) -> list[dict]:
         """Чтение данных из файла"""
 
-        if Path(AppConfig.bd_path).exists():
-            with open(AppConfig.bd_path, 'r') as file:
+        if self._file_path.exists():
 
-                data_for_read = json.loads(file.read())
+            try:
+                with open(self._file_path, 'r') as file:
 
-                return [i for i in data_for_read]
+                    data_for_read = json.loads(file.read())
+
+                    return [i for i in data_for_read]
+
+            except (json.JSONDecodeError, UnicodeDecodeError) as e:
+                raise DataLoadError(f"Файл {self._file_path} поврежден") from e
+            
+            except OSError as e:
+                raise DataLoadError(f"Не удалось прочитать файл {self._file_path}") from e
 
         return []
 
 
 class WriteSource(IWriteSource):
 
+    def __init__(self):
+        self._file_path = Path(AppConfig.bd_path)
+
     def write_data(self, data: list[dict]) -> None:
         """Запись в файл"""
 
-        with open(AppConfig.bd_path, 'w') as file:
+        with open(self._file_path, 'w') as file:
 
             file.write(json.dumps(data, 
                                   ensure_ascii=False, 

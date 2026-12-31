@@ -1,5 +1,7 @@
 ### Модуль, который передаёт данные из view в model, и наоборот
 
+from my_exceptions.custom_exceptions import DeletingDataError
+
 from core.password import OnePassword
 
 from api_storage.I_json_interaction import IReadSource, IWriteSource
@@ -44,13 +46,19 @@ class BdOperations:
     def delete_data(self, id_for_deleting: str) -> None:
 
         index_for_deleting = 0
+        is_deleted = False
 
         for i in self._data_with_passwords:
 
             if i.id == id_for_deleting:
                 del self._data_with_passwords[index_for_deleting]
+                is_deleted = True
                 break
 
             index_for_deleting += 1
 
-        self._save()
+        if is_deleted:
+            self._save()
+
+        else:
+            raise DeletingDataError("Нет такого id в базе !!!")
