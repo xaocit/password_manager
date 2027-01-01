@@ -3,11 +3,11 @@
 from pathlib import Path
 import json
 
-from my_exceptions.custom_exceptions import DataLoadError
+from src.my_exceptions.custom_exceptions import DataLoadError
 
-from config import AppConfig
+from src.config import AppConfig
 
-from api_storage.I_json_interaction import IReadSource, IWriteSource
+from src.api_storage.I_json_interaction import IReadSource, IWriteSource
 
 
 class ReadSource(IReadSource):

@@ -1,14 +1,14 @@
 ### Точка входа проекта
 
-from my_exceptions.custom_exceptions import BaseAppError, DataLoadError
+from src.my_exceptions.custom_exceptions import BaseAppError, DataLoadError
 
-from api_storage.json_interaction import ReadSource, WriteSource
+from src.api_storage.json_interaction import ReadSource, WriteSource
 
-from services.bd_interaction.bd_manager import BdOperations
+from src.services.bd_interaction.bd_manager import BdOperations
 
-from ui.view import UserUi
+from src.ui.view import UserUi
 
-from app_controller import Controller
+from src.app_controller import Controller
 
 
 if __name__ == "__main__":

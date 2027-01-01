@@ -23,6 +23,7 @@ build/
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+pytest.ini
 
 # Локальные БД и пользовательские данные (если не должны уходить в репо)
 *.sqlite
