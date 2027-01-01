@@ -3,13 +3,13 @@
 from prettytable import PrettyTable
 
 
-from src.my_exceptions.custom_exceptions import (ChoiceMenuError,
+from my_exceptions.custom_exceptions import (ChoiceMenuError,
                                              AddingDataError, 
                                              DeletingDataError)
 
-from src.core.password import OnePassword
+from core.password import OnePassword
 
-from src.services.bd_interaction.bd_manager import BdOperations
+from services.bd_interaction.bd_manager import BdOperations
 
 
 class UserUi:

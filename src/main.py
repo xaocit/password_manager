@@ -1,21 +1,25 @@
 ### Точка входа проекта
 
-from src.my_exceptions.custom_exceptions import BaseAppError, DataLoadError
+from my_exceptions.custom_exceptions import BaseAppError, DataLoadError
 
-from src.api_storage.json_interaction import ReadSource, WriteSource
+from api_storage.json_interaction import ReadSource, WriteSource
 
-from src.services.bd_interaction.bd_manager import BdOperations
+from services.bd_interaction.bd_manager import BdOperations
 
-from src.ui.view import UserUi
+from ui.view import UserUi
 
-from src.app_controller import Controller
+from app_controller import Controller
+
+from config import AppConfig
 
 
 if __name__ == "__main__":
 
     # Сборка экземпляров
     try:
-        read_source, write_source = ReadSource(), WriteSource()
+        config = AppConfig()
+
+        read_source, write_source = ReadSource(config.bd_path), WriteSource(config.bd_path)
 
         bd_operations = BdOperations(read_service=read_source,
                                 write_service=write_source)

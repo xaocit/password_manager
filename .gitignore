@@ -18,6 +18,7 @@ dist/
 build/
 
 # Тесты и инструменты качества кода
+pyproject.toml
 .pytest_cache/
 .coverage
 htmlcov/

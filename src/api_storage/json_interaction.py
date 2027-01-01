@@ -1,19 +1,16 @@
 ### Взаимодействие с внешним .json - файлом
 
-from pathlib import Path
 import json
 
 from src.my_exceptions.custom_exceptions import DataLoadError
-
-from src.config import AppConfig
 
 from src.api_storage.I_json_interaction import IReadSource, IWriteSource
 
 
 class ReadSource(IReadSource):
 
-    def __init__(self):
-        self._file_path = Path(AppConfig.bd_path)
+    def __init__(self, file_path):
+        self._file_path = file_path
 
     def read_data(self) -> list[dict]:
         """Чтение данных из файла"""
@@ -38,8 +35,8 @@ class ReadSource(IReadSource):
 
 class WriteSource(IWriteSource):
 
-    def __init__(self):
-        self._file_path = Path(AppConfig.bd_path)
+    def __init__(self, file_path):
+        self._file_path = file_path
 
     def write_data(self, data: list[dict]) -> None:
         """Запись в файл"""

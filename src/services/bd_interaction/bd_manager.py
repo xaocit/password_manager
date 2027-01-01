@@ -1,10 +1,10 @@
 ### Модуль, который передаёт данные из view в model, и наоборот
 
-from src.my_exceptions.custom_exceptions import DeletingDataError
+from my_exceptions.custom_exceptions import DeletingDataError
 
-from src.core.password import OnePassword
+from core.password import OnePassword
 
-from src.api_storage.I_json_interaction import IReadSource, IWriteSource
+from api_storage.I_json_interaction import IReadSource, IWriteSource
 
 
 class BdOperations:
